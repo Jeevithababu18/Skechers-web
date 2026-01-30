@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKECHERS</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<style>
+    .logo{
+        font-style: italic;
+        font-weight: 600px;
+        padding-left: 0px;
+        color:darkblue;
+        font-size: 40px;
+        font-size: Bold;
+        display:flex;
+        justify-content: flex-start;
+        margin: 0;
+        padding: 0;
+    }
+   h4{
+      font-size:Bold;
+      font-weight:300px;
+      padding-left:0px;
+      color:#333;
+      display:flex;
+      justify-content: flex-end;
+      margin-top: 00px;
+      
+    }
+     .top-bar {
+      background-color: #f8f8f8;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      font-size: 14px;
+      gap:30px;
+      z-index:-1
+          }
+      .top-bar a{
+
+      text-decoration: none;
+      color: #333;
+      margin-left: 20px;
+      display: flex;
+      align-items: center;
+          }
+     .top-bar a:hover {
+      color:black;
+    }
+
+    .top-bar i {
+      margin-right: 5px;
+    }
+    .top-nav{
+      display:flex;
+      align-items: end;
+      justify-content: right;
+      gap:30px;
+      top: 0px;
+      margin-top: 0px;
+      padding: 0px;
+      margin-right:5px;
+    }
+    .img{
+      position:fixed;
+    }
+    .shoe-container{
+      display:flex;
+      justify-content: space-around;
+      align-items: center;
+      padding:20px;
+    }
+    .shoe-item{
+      width:100px;
+      height:auto;
+      margin-bottom: 10px;
+    }
+    .nav-links{
+      display:flex;
+      justify-content:center;
+      align-items: center;
+      gap:40px;
+    }
+       .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #007BFF;
+    }
+    
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: white;
+      border-bottom: 1px solid #ccc;
+    }
+     /* 🔍 Search Bar */
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      padding: 5px 10px;
+      background-color: #f9f9f9;
+    }
+
+    .search-container input[type="text"] {
+      border: none;
+      outline: none;
+      background: none;
+      font-size: 14px;
+      width: 160px;
+    }
+
+    .search-container button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .search-container button:hover {
+      color: #007BFF;
+    }
+
+    /* Optional: Make Header Sticky */
+    .header, .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .banner {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 550px;  /* ← Increase this value to make the image taller */
+      object-fit: cover; /* Ensures image fills space neatly */
+      display: block;
+    }
+   /* Products Section */
+.products {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px;
+  background: #f9f9f9;
+}
+
+.product-card {
+  background: #fff;
+  padding: 20px;
+  width: 230px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-top: 10px;
+}
+
+.new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #007bff;
+  color: white;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.heart-icon {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  color: #999;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.heart-icon:hover {
+  transform: scale(1.2);
+}
+
+.heart-icon.liked {
+  color: red;
+}
+
+.add-btn {
+  width: 30px;
+  height: 30px;
+  background: grey;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-btn:hover {
+  background:black;
+}
+
+.price {
+  color: #555;
+  font-weight: 600;
+  margin-top: 5px;
+}
+/*centre line*/
+.center-line {
+  position: relative;
+  text-align: center;
+  margin: 50px 0;
+}
+
+.center-line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ccc;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.center-line span {
+  background: #fff;
+  color: #000;
+  padding: 0 20px;
+  font-size: 30px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 1px;
+}
+  .newoffer {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 10px;
+     
+    }
+
+    .newoffer img {
+      width: 100%;
+      height: 300px;  
+      object-fit: cover;
+      display: block;
+    }
+    .carousel {
+  display: flex;
+  gap: 20px;
+  animation: scroll 20s linear infinite;
+}
+
+.carousel-item {
+  flex: 0 0 auto;
+  width: 220px;
+  text-align: center;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.carousel-item img:hover {
+  transform: scale(1.05);
+}
+
+.carousel-item p {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.sport{
+  display:flex;
+  justify-items: center;
+  gap:initial;
+}
+
+
+
+</style>
+<body>
+    <div class="Line 1">
+    <div class="top-bar">
+    <a href="#"><i class="fa-thin fa-arrow-right-to-bracket"></i>login/Signup</a>
+    <a href="#"><i class="fa-solid fa-user"></i>My Account</a>
+    <a href="#"><i class="fa-thin fa-truck"></i> Track Order</a>
+    <a href="#"><i class="fa-solid fa-location-dot"></i>Stores</a>
+    <a href="#"><i class="fa-thin fa-circle-question"></i> Help</a>
+  </div>
+</div>
+  <div class="header">
+    <div class="logo">SKECHERS</div>
+    <ul class="nav-links">
+      <li><a href="#">WOMEN</a></li>
+      <li><a href="#">MEN</a></li>
+      <li><a href="#">KIDS</a></li>
+      <li><a href="#">APPARELS</a></li>
+      <li><a href="#">COLLECTIONS</a></li>
+      <li><a href="#">SPORTS</a></li>
+      <li><a href="#">SALE</a></li>
+    </ul>
+  
+  <div class="search-container">
+      <input type="text" placeholder="Search">
+      <button>🔍</button>
+    </div>
+  </div>
+  <div class="banner">
+    <img src="skechers1.png" alt="Skechers Banner">
+  </div>
+
+  <!-- Product Section -->
+  <section class="products">
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.A3Md4RnctsNV6-rwBiS3MQHaGj?pid=Api&P=0&h=180" alt="Shoe 1">
+      <p class="type">Men</p>
+      <h3>SKECHERS AERO BURST</h3>
+      <p class="price">MRP ₹17,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.D25Vy32H-oVmTqolBDZ_OgHaHa?pid=Api&P=0&h=180" alt="Shoe 2">
+      <p class="type">Men</p>
+      <h3>SKECHERS AERO BURST</h3>
+      <p class="price">MRP ₹17,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.Vo9D2TVhgD3CTzTLNEihBwHaGj?pid=Api&P=0&h=180" alt="Shoe 3">
+      <p class="type">Women</p>
+      <h3>SKX AERO BURST</h3>
+      <p class="price">MRP ₹16,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.S_aEYg2nAlQrySpzOccBCQHaGj?pid=Api&P=0&h=180" alt="Shoe 4">
+      <p class="type">Men</p>
+      <h3>SKECHERS AERO SPARK</h3>
+      <p class="price">MRP ₹16,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+  </section>
+
+   <!-- JS for Heart Toggle -->
+  <script>
+    document.querySelectorAll('.heart-icon').forEach(icon => {
+      icon.addEventListener('click', () => {
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+        icon.classList.toggle('liked');
+      });
+    });
+  </script>
+  <!-- Center Line with Text -->
+<div class="center-line">
+  <span>NEW LAUNCHES</span>
+</div>
+<div class="banner">
+    <img src="skechers2.png" alt="Skechers Banner">
+  </div>
+  <!-- Product Section -->
+  <section class="products">
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse3.mm.bing.net/th/id/OIP.prE4wUGISIEhqAb_8PnUWwHaGj?pid=Api&P=0&h=180" alt="Shoe 1">
+      <p class="type">Men</p>
+      <h3>SKECHERS AERO BURST</h3>
+      <p class="price">MRP ₹7,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.0YDWIjavSP-Bl0VDHxepSAHaGj?pid=Api&P=0&h=180" alt="Shoe 2">
+      <p class="type">Men</p>
+      <h3>SKECHERS AERO BURST</h3>
+      <p class="price">MRP ₹7,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.fzf4hlK_Ubnzh25AeonglAAAAA?pid=Api&P=0&h=180" alt="Shoe 3">
+      <p class="type">Women</p>
+      <h3>SKX AERO BURST</h3>
+      <p class="price">MRP ₹7,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.TzOmIpB9KUA6agxdfujfnwHaDG?pid=Api&P=0&h=180" alt="Shoe 4">
+      <p class="type">Men</p>
+      <h3>SKECHERS AERO SPARK</h3>
+      <p class="price">MRP ₹7,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+  </section>
+  <div class="center-line">
+  <span>NEW OFFER</span>
+</div>
+<div class="newoffer">
+    <img src="skechers3.png" alt="Skechers Banner">
+  </div>
+  <div class="center-line">
+  <span>Shop by Styles</span>
+</div>
+ <div class="carousel">
+      <div class="carousel-item">
+        <marquee><img src="https://tse1.mm.bing.net/th/id/OIP.rG1j1Gyhb2mFwi2iZ3HnMwHaE8?pid=Api&P=0&h=180" alt="Walking Shoes"></marquee>
+        <p>WALKING SHOES</p>
+      </div>
+      <div class="carousel-item">
+        <marquee><img src="https://tse1.mm.bing.net/th/id/OIP.YjdM8kRvagwrlWC4eBDsKQHaHa?pid=Api&P=0&h=180" alt="Casual Sneakers"></marquee>
+        <p>CASUAL SNEAKERS</p>
+      </div>
+      <div class="carousel-item">
+        <marquee><img src="https://tse4.mm.bing.net/th/id/OIP.g3nLT9q7cBaoOSSYuNGFSQHaDL?pid=Api&P=0&h=180" alt="Lace Ups"></marquee>
+        <p>LACE UPS</p>
+      </div>
+      <div class="carousel-item">
+        <marquee><img src="https://tse3.mm.bing.net/th/id/OIP.FdQtYD5H0QKzoDgaVaFV4wHaF7?pid=Api&P=0&h=180" alt="Slip Ons"></marquee>
+        <p>SLIP-ONS</p>
+      </div>
+      <div class="carousel-item">
+        <marquee><img src="https://tse1.mm.bing.net/th/id/OIP.rbTcFYVjWHriJ0HPEJapVQHaEK?pid=Api&P=0&h=180" alt="Sports Shoes"></marquee>
+        <p>SPORTS SHOES</p>
+      </div>
+      <div class="carousel-item">
+        <marquee><img src="https://tse3.mm.bing.net/th/id/OIP.Li4Pmgdrm9Ff5zUdOQePfQHaEK?pid=Api&P=0&h=180" alt="Sports Shoes"></marquee>
+        <p>SPORTS SHOES</p>
+        </div>
+    </div>
+  </div>
+   <div class="center-line">
+  <span>Build For Game changers:Play Your Way</span>
+</div>
+<div class="sport">
+  <div class="sports">
+    <img src="skechers4.png">
+  </div>
+  <div class="sports">
+  <img src="skechers5.png">
+  </div>
+  <div class="sports">
+    <img src="skechers6.png">
+  </div>
+</div>
+<div class="center-line">
+  <span>Just Lanched</span>
+</div>
+ <section class="products">
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.WvgoV3LyD1Xwwk4oZPkq9QHaGj?pid=Api&P=0&h=180" alt="Shoe 1">
+      <p class="type">Men</p>
+      <h3>MAX CUSHIONING PREMIR</h3>
+      <p class="price">MRP ₹10,999.00 </p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.UhydpnyZunzE9lzb2-sE4wHaGj?pid=Api&P=0&h=180" alt="Shoe 2">
+      <p class="type">Men</p>
+      <h3>GO RUN SUPERSONIC MAX</h3>
+      <p class="price">MRP ₹8,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.MKvDOy00EqLd2QKdBsCu9AHaGj?pid=Api&P=0&h=180" alt="Shoe 3">
+      <p class="type">Men</p>
+      <h3>MAX CUSHIONING PREMIER</h3>
+      <p class="price">MRP ₹7,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+
+    <div class="product-card">
+      <span class="new">New</span>
+      <i class="fa-regular fa-heart heart-icon"></i>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.DoWXR5gVxy6L7R-qSl9KQAHaHa?pid=Api&P=0&h=180" alt="Shoe 4">
+      <p class="type">Men</p>
+      <h3>GO RUN SUPERONIC MAD</h3>
+      <p class="price">MRP ₹8,999.00</p>
+      <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+    </div>
+  </section>
+  <div class="center-line">
+  <span>Featured Technologies</span>
+</div>
+<div class="newoffer">
+    <img src="skechers7.png" alt="Skechers Banner">
+  </div>
+<div class="center-line">
+  <span>Trending Collections</span>
+</div>
+<div class="banner">
+    <img src="skechers8.png" alt="Skechers Banner">
+  </div>
+<div class="center-line">
+  <span>Up Coming Events</span>
+</div>
+<div class="newoffer">
+    <img src="skechers9.png" alt="Skechers Banner">
+  </div>
+  <center>
+    <h1>Skechers - Men's Footwear & Apparel Collection</h1>
+<p>
+  Skechers is a comprehensive lifestyle brand that offers a wide range of footwear and apparel for men, women, and kids. With Skechers men's online collection, you can discover <br>
+   the latest trends in men footwear along with performance apparel designed with cutting-edge comfort technology.Whether you prefer a specific style,engage in specific activities<br>
+   or seek discounted options, you will find the perfect pair of men's footwear online at Skechers and the ideal footwear that matches your preferences.Skechers footwear for men's<br>
+   includes – walking shoes, casual sneakers, lace ups, slip-ons, and slippers/sandals. There are exclusive new launches powered by new age technology that gives support, comfort, <br>
+   ease of use and remains performance pact for different outdoor activitie .Skechers and the ideal footwear that matche your preference Skechers footwear for includes....Read More
+  
+</p>
+</center>
+
+
+    
+
+    
+</body> 
+</html>
